@@ -110,9 +110,10 @@ class Jetpack_Connect_Handler {
 	 * @throws API_Exception - Exception thrown on failure.
 	 */
 	public function start_connection( string $redirect ): void {
-		// Register the site to wp.com.
+		// Register the site to wp.com. The merchant clicked Connect, so force a fresh attempt:
+		// Jetpack Connection 9.11+ otherwise returns the last failure during its retry backoff.
 		if ( ! $this->connection_manager->is_connected() ) {
-			$result = $this->connection_manager->try_registration();
+			$result = $this->connection_manager->try_registration( true, true );
 			if ( is_wp_error( $result ) ) {
 				throw new API_Exception( esc_html( $result->get_error_message() ), 'blazeads_jetpack_register_site_failed', 500 );
 			}
