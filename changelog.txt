@@ -1,5 +1,9 @@
 *** Blaze Ads Changelog ***
 
+2026-12-03 - version 0.9.1
+* Fix - Force a fresh Jetpack registration attempt when the merchant clicks Connect, so a recent failed attempt does not block it under Jetpack Connection 9.11+.
+* Update - Update Jetpack dependencies to latest versions and confirm compatibility with WordPress 7.0.
+
 2026-01-27 - version 0.9.0
 * Update - Update Jetpack dependencies to latest versions
 
