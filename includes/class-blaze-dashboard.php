@@ -19,6 +19,12 @@ use Automattic\Jetpack\Connection\Manager as Jetpack_Connection_Manager;
  */
 class Blaze_Dashboard {
 
+	/**
+	 * The error from the merchant's last failed Connect attempt, shown on this page load.
+	 *
+	 * @var string|null
+	 */
+	private $connection_error = null;
 
 	/**
 	 * Initializes/configures the Jetpack Blaze module.
@@ -93,6 +99,47 @@ class Blaze_Dashboard {
 			);
 		}
 		add_action( 'load-' . $page_suffix, array( $blaze_dashboard, 'admin_init' ) );
+		add_action( 'load-' . $page_suffix, array( $this, 'maybe_show_connection_error' ) );
+	}
+
+	/**
+	 * Shows the error from a failed Connect attempt as an admin notice on the Blaze Ads page.
+	 *
+	 * The error is kept for one page load: it is read here, before the dashboard config is built.
+	 *
+	 * @return void
+	 */
+	public function maybe_show_connection_error(): void {
+		$error_message = get_transient( Jetpack_Connect_Handler::ERROR_MESSAGE_TRANSIENT );
+
+		if ( empty( $error_message ) ) {
+			return;
+		}
+
+		delete_transient( Jetpack_Connect_Handler::ERROR_MESSAGE_TRANSIENT );
+		$this->connection_error = $error_message;
+
+		add_action( 'admin_notices', array( $this, 'render_connection_error_notice' ) );
+	}
+
+	/**
+	 * Renders the admin notice for a failed Connect attempt.
+	 *
+	 * @return void
+	 */
+	public function render_connection_error_notice(): void {
+		if ( empty( $this->connection_error ) ) {
+			return;
+		}
+
+		printf(
+			'<div class="notice notice-error is-dismissible"><p>%s</p></div>',
+			sprintf(
+				/* translators: %s: the error message returned by the WordPress.com connection. */
+				esc_html__( 'Your site couldn’t be connected to WordPress.com: %s Please try again.', 'blaze-ads' ),
+				esc_html( $this->connection_error )
+			)
+		);
 	}
 
 	/**
@@ -139,9 +186,7 @@ class Blaze_Dashboard {
 		if ( 'disconnected' === $setup_reason ) {
 			$data['connect_url'] = $this->get_connect_url();
 
-			$jetpack_error_message = get_transient( Jetpack_Connect_Handler::ERROR_MESSAGE_TRANSIENT );
-			delete_transient( Jetpack_Connect_Handler::ERROR_MESSAGE_TRANSIENT );
-			$data['jetpack_error_message'] = $jetpack_error_message;
+			$data['jetpack_error_message'] = $this->connection_error ?? false;
 		}
 
 		// Add additional options to the site's information.
