@@ -1,5 +1,0 @@
-Significance: patch
-Type: fix
-Comment: Force a fresh Jetpack registration attempt when the merchant clicks Connect
-
-Force a fresh Jetpack registration attempt when the merchant clicks Connect, so a recent failed attempt does not block it under Jetpack Connection 9.11+.
