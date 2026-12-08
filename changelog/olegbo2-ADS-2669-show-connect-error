@@ -1,5 +1,0 @@
-Significance: patch
-Type: fix
-Comment: Show the error when connecting the site to WordPress.com fails
-
-Show an error notice on the Blaze Ads page when connecting the site to WordPress.com fails, instead of returning to the Connect screen without explanation.
