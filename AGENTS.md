@@ -5,7 +5,7 @@ WordPress plugin for running ad campaigns across Tumblr and WordPress.com. Thin 
 ## Development
 
 - A **publicly accessible** site is required — Jetpack cannot connect to localhost without a tunnel
-- Recommended: [Studio by WordPress.com](https://developer.wordpress.com/studio/) or [Jurassic Ninja](https://jurassic.ninja/)
+- Recommended: [WordPress Studio](https://wordpress.studio/) or [Jurassic Ninja](https://jurassic.ninja/)
 - Shared test site: https://blaze-ads.jurassic.tube/
 
 ## Release
